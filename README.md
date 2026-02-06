@@ -194,6 +194,16 @@ rostopic pub /cmd_vel geometry_msgs/Twist \
 
 ### Configuration Guide
 
+#### PD Controller Parameters
+
+This package does **not** configure the low-level motor PD gains directly.  
+If you need to tune the PD parameters of the motors, please go to the `sim2real` package installation directory:
+
+`sim2real/install/share/sim2real/robot_config`
+
+In that folder, find the `pd.yaml` file corresponding to **your robot model** and edit the PD gains there.  
+After modifying the file, restart the low-level controller (and, if needed, the robot) for the new PD parameters to take effect.
+
 See [docs/configuration.md](docs/configuration.md) for detailed parameter descriptions.
 
 ### ROS Topics
@@ -610,6 +620,16 @@ rostopic pub /cmd_vel geometry_msgs/Twist \
 ```
 
 ### 配置指南
+
+#### PD 参数配置
+
+本功能包本身**不直接**配置电机的底层 PD 参数。  
+如果你需要调整电机的 PD 参数，请到 `sim2real` 功能包的安装目录下：
+
+`sim2real/install/share/sim2real/robot_config`
+
+在该文件夹中，找到与你机器人型号对应的 `pd.yaml` 文件，在其中修改关节的 PD 参数。  
+修改完成后，需要重新启动低层控制器（以及必要时重启机器人），新的 PD 参数才会生效。
 
 详细的参数说明请参见 [docs/configuration.md](docs/configuration.md)
 
